@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Newton Tiwari</title>
-    <meta name="description" content="Newton Tiwari - Skills and Experience. Professional history, technical expertise, and career documentation.">
-    <meta name="keywords" content="Newton Tiwari, Skills, CV, Resume, Experience, Unity, Cyber Security">
+    <title>Experience & Skills — Newton Tiwari</title>
+    <meta name="description" content="Professional experience, technical competencies, and educational background of Newton Tiwari.">
+    <meta name="keywords" content="Newton Tiwari, Experience, Skills, Cybersecurity, Resume, Unity, Python, Deerwalk, Deerhold, Hamro Patro">
+    
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="index.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
     <script>
         tailwind.config = {
             theme: {
@@ -22,278 +24,461 @@
                         'primary-neon': '#00ff41',
                         'secondary-cyan': '#9cf0ff',
                         'tertiary-amber': '#ffba38',
+                        'on-surface-variant': '#b9ccb2',
                     }
                 }
             }
         }
-
-        // Scroll Reveal logic
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('section');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            reveals.forEach(reveal => {
-                reveal.classList.add('reveal');
-                observer.observe(reveal);
-            });
-
-        });
     </script>
     <script src="system.js" defer></script>
-
-    <script>
-        if (localStorage.getItem('splashShown') || sessionStorage.getItem('splashShown') || window.name === 'splashShown' || document.cookie.includes('splashShown=true')) {
-            document.documentElement.classList.add('splash-hidden');
-        }
-    </script>
-    <style>
-        html.splash-hidden #splash-screen { display: none !important; animation: none !important; opacity: 0 !important; visibility: hidden !important; }
-    </style>
 </head>
-<body class="bg-surface text-on-surface selection:bg-primary-neon selection:text-black">
-    <!-- SPLASH SCREEN -->
-    <div id="splash-screen">
-                <div class="splash-name">Newton Tiwari</div>
-    </div>
-
-    
-    <!-- CRT SCANLINE OVERLAY -->
-    <div class="scanline-overlay"></div>
-
-    <!-- MAIN WRAPPER FOR FLICKER -->
-    <div class="crt-flicker min-h-screen">
+<body class="bg-[#131313] text-[#e5e2e1] selection:bg-primary-neon selection:text-black">
+    <div class="page-wrapper min-h-screen flex flex-col">
         
         <!-- HEADER / NAVIGATION -->
-        <header id="main-header" class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-sm border-b border-white/5 px-6 py-3 flex items-center gap-8 transition-all duration-300">
+        <header id="main-header" class="fixed top-0 w-full z-50 bg-[#131313]/90 backdrop-blur-sm border-b border-white/5 px-6 py-3.5 flex items-center gap-8 transition-all duration-300">
             <div class="flex items-center gap-4">
-                <span class="text-primary-neon font-bold tracking-widest sidebar-toggle hover:glow-primary transition-all whitespace-nowrap">[newton@portfolio ~]$</span>
-                <button id="mobile-menu-btn" aria-label="Open navigation">&#9776;</button>
+                <a href="index.html" class="text-primary-neon font-bold tracking-widest font-mono hover:glow-primary transition-all whitespace-nowrap text-sm">
+                    [newton@portfolio ~]$
+                </a>
+                <button id="mobile-menu-btn" aria-label="Open navigation" class="md:hidden text-primary-neon text-xl">&#9776;</button>
             </div>
             
             <!-- TOP NAVIGATION (DESKTOP) -->
-            <nav id="top-nav" class="hidden md:flex items-center gap-8 text-[10px] font-bold tracking-[0.2em] uppercase">
-                <a href="/" class="hover:text-primary-neon stepped-transition">HOME</a>
-                <a href="/projects" class="hover:text-primary-neon stepped-transition">PROJECTS</a>
-                <a href="/skills" class="hover:text-primary-neon stepped-transition">SKILLS</a>
-                <a href="/photos" class="hover:text-primary-neon stepped-transition">PHOTOS</a>
-                <a href="/activity" class="hover:text-tertiary-amber stepped-transition">ACTIVITY LOG</a>
-                <a href="/contact" class="hover:text-primary-neon stepped-transition">CONTACT</a>
+            <nav id="top-nav" class="hidden md:flex items-center gap-6 lg:gap-8 text-[11px] font-bold tracking-[0.2em] uppercase font-mono">
+                <a href="index.html" class="hover:text-primary-neon stepped-transition text-zinc-400">HOME</a>
+                <a href="projects.html" class="hover:text-primary-neon stepped-transition text-zinc-400">PROJECTS</a>
+                <a href="skills.html" class="hover:text-primary-neon stepped-transition text-primary-neon">SKILLS</a>
+                <a href="certifications.html" class="hover:text-primary-neon stepped-transition text-zinc-400">CERTIFICATIONS</a>
+                <a href="photos.html" class="hover:text-primary-neon stepped-transition text-zinc-400">PHOTOS</a>
+                <a href="activity.html" class="hover:text-tertiary-amber stepped-transition text-zinc-400">ACTIVITY LOG</a>
+                <a href="contact.html" class="hover:text-primary-neon stepped-transition text-zinc-400">CONTACT</a>
             </nav>
 
-            <div class="ml-auto flex items-center gap-4 text-xs system-status">
+            <div class="ml-auto flex items-center gap-4 text-xs font-mono">
+                <a href="Newton_CV.pdf" download="Newton_Tiwari_CV.pdf" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-surface-raised border border-primary-neon/30 text-primary-neon text-[10px] font-bold tracking-wider hover:bg-primary-neon hover:text-black transition-all">
+                    <span class="material-symbols-outlined text-xs">download</span>
+                    <span>CV_DOCUMENT</span>
+                </a>
                 <div class="flex items-center gap-2">
-                    <div class="w-2 h-2 bg-primary-neon shadow-[0_0_8px_#00ff41] animate-pulse"></div>
-                    <span class="text-primary-neon opacity-70">SYSTEM_ACTIVE</span>
+                    <div class="w-2 h-2 bg-primary-neon shadow-[0_0_8px_#00ff41] animate-pulse rounded-full"></div>
+                    <span class="text-primary-neon opacity-70 text-[10px] font-bold tracking-widest">SYSTEM_ACTIVE</span>
                 </div>
-                <span class="text-on-surface-variant opacity-50">V2.1.0</span>
+                <span class="text-on-surface-variant opacity-50 text-[10px]">V2.1.0</span>
             </div>
         </header>
 
-        <!-- SIDEBAR (FOR DESKTOP) -->
-        
-
-
-        <!-- MOBILE OVERLAY -->
+        <!-- MOBILE OVERLAY & DRAWER -->
         <div id="mobile-overlay"></div>
-
-        <!-- MOBILE DRAWER -->
-        <div id="mobile-drawer">
-            <div class="drawer-header">
-                <div class="drawer-name">NEWTON_TIWARI</div>
-                <div class="drawer-ver">VER_2.1.0</div>
-            </div>
-            <nav>
-                <a href="/"><span class="material-symbols-outlined">home</span> HOME</a>
-                <a href="/projects"><span class="material-symbols-outlined">grid_view</span> PROJECTS</a>
-                <a href="/skills"><span class="material-symbols-outlined">psychology</span> SKILLS</a>
-                <a href="/photos"><span class="material-symbols-outlined">photo_library</span> PHOTOS</a>
-                <a href="/activity"><span class="material-symbols-outlined">history</span> ACTIVITY LOG</a>
-                <div class="drawer-sub">
-                    <a href="/play"><span class="material-symbols-outlined">videogame_asset</span> GAME</a>
-                    <a href="/books"><span class="material-symbols-outlined">library_books</span> BOOKS</a>
-                    <a href="/research"><span class="material-symbols-outlined">description</span> RESEARCH</a>
+        <div id="mobile-drawer" class="p-6 flex flex-col justify-between">
+            <div>
+                <div class="drawer-header pb-4 border-b border-white/10 mb-6 flex justify-between items-center">
+                    <div>
+                        <div class="drawer-name font-mono font-bold text-primary-neon text-sm tracking-widest">NEWTON_TIWARI</div>
+                        <div class="drawer-ver font-mono text-[9px] text-on-surface-variant opacity-60">VER_2.1.0</div>
+                    </div>
+                    <button id="mobile-drawer-close" class="text-zinc-400 hover:text-white p-1">
+                        <span class="material-symbols-outlined text-lg">close</span>
+                    </button>
                 </div>
-                <a href="/contact"><span class="material-symbols-outlined">alternate_email</span> CONTACT</a>
-            </nav>
-            <div class="drawer-footer">
-                <a href="#" class="shutdown-trigger">
-                    <span class="material-symbols-outlined">power_settings_new</span> SYS_OFF
+                <nav class="flex flex-col gap-2 font-mono text-xs uppercase tracking-wider">
+                    <a href="index.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">home</span> HOME
+                    </a>
+                    <a href="projects.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">grid_view</span> PROJECTS
+                    </a>
+                    <a href="skills.html" class="px-3 py-2 rounded text-primary-neon bg-primary-neon/10 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">psychology</span> SKILLS
+                    </a>
+                    <a href="certifications.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">verified</span> CERTIFICATIONS
+                    </a>
+                    <a href="photos.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">photo_library</span> PHOTOS
+                    </a>
+                    <a href="activity.html" class="px-3 py-2 rounded text-zinc-300 hover:text-tertiary-amber flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">history</span> ACTIVITY LOG
+                    </a>
+                    <div class="pl-4 py-2 border-l border-white/10 flex flex-col gap-1 text-[11px] text-zinc-400">
+                        <a href="research.html" class="py-1 hover:text-primary-neon flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs">description</span> RESEARCH_&amp;_LABS
+                        </a>
+                    </div>
+                    <a href="contact.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">alternate_email</span> CONTACT
+                    </a>
+                </nav>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+                <a href="Newton_CV.pdf" download="Newton_Tiwari_CV.pdf" class="btn-primary w-full py-2.5 text-xs font-mono uppercase tracking-wider">
+                    <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD_CV
                 </a>
             </div>
         </div>
-        <!-- END MOBILE DRAWER -->
 
-        <!-- MAIN CONTENT AREA -->
-        <main id="main-content" class="relative">
-            <!-- DECORATIVE GRID -->
-            <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#00ff41 1px, transparent 1px); background-size: 40px 40px;"></div>
-
-
-
-            <!-- EXPERIENCE SECTION: LOG_HISTORY -->
-            <section id="experience" class="pt-8 pb-24 px-8 md:px-16 max-w-6xl mx-auto relative z-10">
+        <!-- MAIN CONTENT -->
+        <main class="flex-grow pt-20 pb-20">
+            <!-- SECTION 1: PROFESSIONAL EXPERIENCE -->
+            <section class="pt-8 px-6 md:px-16 max-w-6xl mx-auto">
                 <div class="mb-12">
-                    <h2 class="text-3xl font-bold tracking-tighter uppercase mb-2">&gt; LOG_HISTORY</h2>
-                    <div class="h-0.5 w-24 bg-primary-neon/30"></div>
+                    <div class="mb-4 flex items-center gap-3">
+                        <div class="h-0.5 w-12 bg-primary-neon"></div>
+                        <span class="text-primary-neon text-[10px] tracking-[0.4em] uppercase font-mono">LOG_HISTORY // EXPERIENCE</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tighter uppercase mb-3 font-mono">
+                        EXPERIENCE &amp; BACKGROUND
+                    </h1>
+                    <p class="text-on-surface-variant max-w-2xl text-sm md:text-base leading-relaxed">
+                        Industry internships and technical leadership roles where I applied security assessment, software automation, and systems engineering in production environments.
+                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- ENTRY 01: CYBERSEC -->
-                    <div class="bg-surface-raised p-6 border-l-4 border-primary-neon group hover:bg-surface-high transition-all">
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="text-[10px] text-primary-neon tracking-widest font-bold uppercase">ENTRY_01 // CYBERSEC</span>
-                            <span class="text-[10px] text-on-surface-variant opacity-50 uppercase">Jul 2024 — Jul 2025</span>
+                <div class="space-y-6">
+                    <!-- ENTRY 01: DEERWALK DEVELOPERS COMMUNITY -->
+                    <div class="modern-card p-6 md:p-8 border-l-4 border-l-primary-neon bg-surface-raised">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 font-mono">
+                            <div>
+                                <span class="text-[10px] text-primary-neon tracking-widest font-bold uppercase block mb-1">ENTRY_01 // CYBERSEC</span>
+                                <h2 class="text-xl font-bold text-white uppercase">Technical Member &amp; Security Lead</h2>
+                                <div class="text-sm font-semibold text-primary-neon">Deerwalk Developers Community</div>
+                            </div>
+                            <div class="inline-flex items-center px-3 py-1 bg-surface-inset border border-white/10 text-xs text-on-surface-variant">
+                                Jul 2024 — Jul 2025
+                            </div>
                         </div>
-                        <h3 class="text-lg font-bold mb-4 uppercase">Deerwalk Developers Community · Member</h3>
-                        <p class="text-on-surface-variant text-[11px] leading-relaxed mb-6">
-                            Focused on Cyber Security initiatives. Collaborated with team members to achieve target results and conducted technical workshops.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-[9px] px-2 py-0.5 bg-surface-inset border border-white/5 text-primary-neon">CYBER_SECURITY</span>
-                            <span class="text-[9px] px-2 py-0.5 bg-surface-inset border border-white/5 text-primary-neon">WORKSHOPS</span>
-                            <span class="text-[9px] px-2 py-0.5 bg-surface-inset border border-white/5 text-primary-neon">COLLABORATION</span>
+                        <ul class="space-y-2.5 text-sm text-[#e5e2e1] mb-6 list-disc list-inside">
+                            <li>Spearheaded hands-on cybersecurity workshops for university students, demonstrating web vulnerability mechanics (OWASP Top 10, SQL injection, XSS) and defensive remediation.</li>
+                            <li>Organized and facilitated Capture-The-Flag (CTF) practice sessions covering network reconnaissance, port scanning, and privilege escalation concepts.</li>
+                            <li>Collaborated with student engineering teams to review software security practices, promoting secure coding guidelines and static analysis routines.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                            <span class="tech-badge tech-badge-primary">CYBER_SECURITY</span>
+                            <span class="tech-badge tech-badge-primary">WORKSHOPS</span>
+                            <span class="tech-badge">OWASP_TOP_10</span>
+                            <span class="tech-badge">CTF_DESIGN</span>
+                            <span class="tech-badge">RECONNAISSANCE</span>
                         </div>
                     </div>
 
-                    <!-- ENTRY 02: DEERHOLD -->
-                    <div class="bg-surface-raised p-6 border-l-4 border-secondary-cyan group hover:bg-surface-high transition-all">
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="text-[10px] text-secondary-cyan tracking-widest font-bold uppercase">ENTRY_02 // DEERHOLD</span>
-                            <span class="text-[10px] text-on-surface-variant opacity-50 uppercase">Apr 2023 — Sept 2023</span>
+                    <!-- ENTRY 02: DEERHOLD LTD -->
+                    <div class="modern-card p-6 md:p-8 border-l-4 border-l-secondary-cyan bg-surface-raised">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 font-mono">
+                            <div>
+                                <span class="text-[10px] text-secondary-cyan tracking-widest font-bold uppercase block mb-1">ENTRY_02 // DEERHOLD</span>
+                                <h2 class="text-xl font-bold text-white uppercase">Software &amp; Automation Intern</h2>
+                                <div class="text-sm font-semibold text-secondary-cyan">Deerhold Ltd.</div>
+                            </div>
+                            <div class="inline-flex items-center px-3 py-1 bg-surface-inset border border-white/10 text-xs text-on-surface-variant">
+                                Apr 2023 — Sep 2023
+                            </div>
                         </div>
-                        <h3 class="text-lg font-bold mb-4 uppercase">Deerhold Ltd. · Intern</h3>
-                        <p class="text-on-surface-variant text-[11px] leading-relaxed mb-6">
-                            Student Internship focused on Python automation, Git BASH workflows, and data integrity. Member of the Deerwalk Developers Community.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-[9px] px-2 py-0.5 bg-surface-inset border border-white/5 text-secondary-cyan">PYTHON</span>
-                            <span class="text-[9px] px-2 py-0.5 bg-surface-inset border border-white/5 text-secondary-cyan">GIT_BASH</span>
-                            <span class="text-[9px] px-2 py-0.5 bg-surface-inset border border-white/5 text-secondary-cyan">C / C++</span>
+                        <ul class="space-y-2.5 text-sm text-[#e5e2e1] mb-6 list-disc list-inside">
+                            <li>Developed Python scripts and Bash command-line automation to streamline data extraction, transformation, and automated staging checks.</li>
+                            <li>Implemented web scraping pipelines and data verification routines with robust exception handling and structured output logging.</li>
+                            <li>Maintained strict version control discipline using Git and collaborated with senior engineers on internal data integrity workflows.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                            <span class="tech-badge tech-badge-cyan">PYTHON</span>
+                            <span class="tech-badge tech-badge-cyan">BASH_SCRIPTING</span>
+                            <span class="tech-badge">WEB_SCRAPING</span>
+                            <span class="tech-badge">DATA_MANAGEMENT</span>
+                            <span class="tech-badge">GIT_WORKFLOWS</span>
                         </div>
                     </div>
 
                     <!-- ENTRY 03: HAMRO PATRO -->
-                    <div class="bg-surface-raised p-6 border-l-4 border-tertiary-amber group hover:bg-surface-high transition-all">
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="text-[10px] text-tertiary-amber tracking-widest font-bold uppercase">ENTRY_03 // HAMRO_PATRO</span>
-                            <span class="text-[10px] text-on-surface-variant opacity-50 uppercase">Feb 2023 — Mar 2023</span>
+                    <div class="modern-card p-6 md:p-8 border-l-4 border-l-tertiary-amber bg-surface-raised">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 font-mono">
+                            <div>
+                                <span class="text-[10px] text-tertiary-amber tracking-widest font-bold uppercase block mb-1">ENTRY_03 // HAMRO_PATRO</span>
+                                <h2 class="text-xl font-bold text-white uppercase">Technical Intern</h2>
+                                <div class="text-sm font-semibold text-tertiary-amber">Hamro Patro</div>
+                            </div>
+                            <div class="inline-flex items-center px-3 py-1 bg-surface-inset border border-white/10 text-xs text-on-surface-variant">
+                                Feb 2023 — Mar 2023
+                            </div>
                         </div>
-                        <h3 class="text-lg font-bold mb-4 uppercase">Hamro Patro · Intern</h3>
-                        <p class="text-on-surface-variant text-[11px] leading-relaxed mb-6">
-                            Gained early industry exposure through a specialized internship, contributing to technical workflows and platform analysis.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-[9px] px-2 py-0.5 bg-surface-inset border border-white/5 text-tertiary-amber">ANALYSIS</span>
-                            <span class="text-[9px] px-2 py-0.5 bg-surface-inset border border-white/5 text-tertiary-amber">SEC_AUDIT</span>
+                        <ul class="space-y-2.5 text-sm text-[#e5e2e1] mb-6 list-disc list-inside">
+                            <li>Gained foundational industry experience contributing to network verification workflows and identity access auditing.</li>
+                            <li>Assisted engineering team with service connectivity monitoring and vulnerability triage on testing environments.</li>
+                            <li>Reviewed internal technical documentation and gained practical exposure to large-scale distributed digital services.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                            <span class="tech-badge tech-badge-amber">NETWORK_ANALYSIS</span>
+                            <span class="tech-badge tech-badge-amber">IDENTITY_VERIFICATION</span>
+                            <span class="tech-badge">PLATFORM_ANALYSIS</span>
+                            <span class="tech-badge">SECURITY_AUDITING</span>
                         </div>
                     </div>
                 </div>
             </section>
-            
-            <!-- CURRICULUM VITAE SECTION: SYSTEM_DOC -->
-            <section id="cv" class="pt-8 pb-24 px-8 md:px-16 max-w-6xl mx-auto relative z-10">
+
+            <!-- SECTION 2: TECHNICAL COMPETENCIES MATRIX -->
+            <section class="py-16 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/10">
                 <div class="mb-12">
-                    <h2 class="text-3xl font-bold tracking-tighter uppercase mb-2">&gt; CURRICULUM_VITAE</h2>
-                    <div class="h-0.5 w-24 bg-primary-neon/30"></div>
+                    <div class="mb-4 flex items-center gap-3">
+                        <div class="h-0.5 w-12 bg-primary-neon"></div>
+                        <span class="text-primary-neon text-[10px] tracking-[0.4em] uppercase font-mono">SUBSYSTEMS // TOOLSETS</span>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tighter uppercase mb-3 font-mono">
+                        TECHNICAL COMPETENCIES
+                    </h2>
+                    <p class="text-on-surface-variant max-w-2xl text-sm md:text-base leading-relaxed">
+                        Security audit suites, programming languages, game engines, and infrastructure tools.
+                    </p>
                 </div>
 
-                <div class="terminal-window max-w-4xl mx-auto overflow-hidden group">
-                    <div class="terminal-header">
-                        <div class="flex items-center">
-                            <span class="material-symbols-outlined text-sm opacity-50 mr-2">contact_page</span>
-                            <span class="text-[10px] tracking-widest opacity-50 uppercase">FILE_VIEWER: CV.HTML</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Column 1: Security -->
+                    <div class="modern-card p-6 bg-surface-raised">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="material-symbols-outlined text-primary-neon text-xl">security</span>
+                            <h3 class="font-bold text-white text-sm uppercase font-mono">Security_Audit</h3>
                         </div>
-                        <div class="flex gap-2">
-                             <a href="/cv" target="_blank" class="text-[9px] font-bold tracking-widest text-primary-neon hover:underline">OPEN_DOCUMENT</a>
-                             <span class="text-[10px] opacity-30">READ_ONLY</span>
-                        </div>
+                        <ul class="space-y-2.5 text-xs text-on-surface-variant font-mono">
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Burp Suite</span>
+                                <span class="text-primary-neon font-bold">PROFICIENT</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>OWASP Top 10</span>
+                                <span class="text-primary-neon font-bold">PROFICIENT</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Nmap / Wireshark</span>
+                                <span class="text-primary-neon font-bold">PROFICIENT</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Ghidra / IDA</span>
+                                <span class="text-secondary-cyan font-bold">INTERMEDIATE</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1">
+                                <span>GDB &amp; ASM</span>
+                                <span class="text-secondary-cyan font-bold">INTERMEDIATE</span>
+                            </li>
+                        </ul>
                     </div>
-                    <div class="p-2 bg-white/5 relative group-hover:bg-white/10 transition-colors h-[800px]">
-                        <iframe src="cv.html" class="w-full h-full border border-white/10 opacity-90 group-hover:opacity-100 transition-opacity bg-white"></iframe>
-                        <div class="absolute inset-0 pointer-events-none border-2 border-primary-neon/0 group-hover:border-primary-neon/10 transition-all"></div>
-                        <div class="absolute bottom-6 right-6 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <a href="/cv" target="_blank" class="inline-block px-6 py-2 bg-primary-neon text-surface text-[10px] font-black tracking-widest uppercase hover:bg-white transition-all shadow-[0_0_15px_#00ff41/50]">OPEN_FULL_SCREEN</a>
+
+                    <!-- Column 2: Languages -->
+                    <div class="modern-card p-6 bg-surface-raised">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="material-symbols-outlined text-secondary-cyan text-xl">code</span>
+                            <h3 class="font-bold text-white text-sm uppercase font-mono">Languages</h3>
                         </div>
+                        <ul class="space-y-2.5 text-xs text-on-surface-variant font-mono">
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Python</span>
+                                <span class="text-secondary-cyan font-bold">ADVANCED</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>C# (.NET)</span>
+                                <span class="text-secondary-cyan font-bold">PROFICIENT</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>C / C++</span>
+                                <span class="text-secondary-cyan font-bold">INTERMEDIATE</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>TypeScript</span>
+                                <span class="text-secondary-cyan font-bold">INTERMEDIATE</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1">
+                                <span>Bash Shell</span>
+                                <span class="text-secondary-cyan font-bold">PROFICIENT</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Game Dev -->
+                    <div class="modern-card p-6 bg-surface-raised">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="material-symbols-outlined text-tertiary-amber text-xl">sports_esports</span>
+                            <h3 class="font-bold text-white text-sm uppercase font-mono">Game_Engine</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-on-surface-variant font-mono">
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Unity 3D Engine</span>
+                                <span class="text-tertiary-amber font-bold">PROFICIENT</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Raycast Ballistics</span>
+                                <span class="text-tertiary-amber font-bold">ADVANCED</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Weapon Recoil</span>
+                                <span class="text-tertiary-amber font-bold">ADVANCED</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Physics Systems</span>
+                                <span class="text-tertiary-amber font-bold">INTERMEDIATE</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1">
+                                <span>ShaderLab / HLSL</span>
+                                <span class="text-tertiary-amber font-bold">INTERMEDIATE</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Infrastructure -->
+                    <div class="modern-card p-6 bg-surface-raised">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="material-symbols-outlined text-primary-neon text-xl">dns</span>
+                            <h3 class="font-bold text-white text-sm uppercase font-mono">Infrastructure</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-on-surface-variant font-mono">
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Linux / CLI</span>
+                                <span class="text-primary-neon font-bold">PROFICIENT</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Git &amp; GitHub</span>
+                                <span class="text-primary-neon font-bold">PROFICIENT</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>PostgreSQL / MySQL</span>
+                                <span class="text-primary-neon font-bold">INTERMEDIATE</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1 border-b border-white/5">
+                                <span>Docker Basics</span>
+                                <span class="text-primary-neon font-bold">FOUNDATIONAL</span>
+                            </li>
+                            <li class="flex items-center justify-between py-1">
+                                <span>Postman REST</span>
+                                <span class="text-primary-neon font-bold">PROFICIENT</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- SKILLS SECTION: SUBSYSTEMS -->
-            <section id="skills" class="pt-8 pb-24 px-8 md:px-16 max-w-6xl mx-auto relative z-10">
-                <div class="mb-12 flex justify-between items-end">
+            <!-- SECTION 3: EDUCATION & MULTILINGUAL -->
+            <section class="py-16 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Education -->
                     <div>
-                        <h2 class="text-3xl font-bold tracking-tighter uppercase mb-2">&gt; SUBSYSTEMS</h2>
-                        <div class="h-0.5 w-24 bg-primary-neon/30"></div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                    <!-- GAME ENGINE STACK -->
-                    <div class="space-y-6">
-                        <div class="flex items-center gap-4">
-                            <span class="material-symbols-outlined text-primary-neon">sports_esports</span>
-                            <h3 class="text-xl font-bold uppercase tracking-tight">Game_Engine</h3>
+                        <div class="mb-4 flex items-center gap-3">
+                            <div class="h-0.5 w-12 bg-primary-neon"></div>
+                            <span class="text-primary-neon text-[10px] tracking-[0.4em] uppercase font-mono">ACADEMIC_LOG</span>
                         </div>
+                        <h2 class="text-2xl font-bold text-white mb-6 uppercase font-mono">Education</h2>
+                        
                         <div class="space-y-4">
-                            <div class="flex items-center text-[10px] font-bold tracking-widest uppercase border-l-2 border-primary-neon/50 pl-3 py-1">
-                                <span>Unity / C#</span>
+                            <div class="modern-card p-6 bg-surface-raised">
+                                <div class="flex justify-between items-start mb-2 font-mono">
+                                    <h3 class="text-base font-bold text-white uppercase">Bachelor of Science in CSIT</h3>
+                                    <span class="text-xs text-primary-neon font-bold">2022 — 2026</span>
+                                </div>
+                                <div class="text-xs text-secondary-cyan font-mono mb-2">IOST, Tribhuvan University • Kathmandu</div>
+                                <p class="text-xs text-on-surface-variant leading-relaxed">
+                                    Computer Science and Information Technology curriculum focusing on Cryptography, Operating Systems, Computer Networks, and Vulnerability Analysis.
+                                </p>
                             </div>
-                            <div class="flex items-center text-[10px] font-bold tracking-widest uppercase border-l-2 border-primary-neon/50 pl-3 py-1">
-                                <span>FPS Mechanics</span>
-                            </div>
-                        </div>
-                    </div>
 
-                    <!-- SECURITY STACK -->
-                    <div class="space-y-6">
-                        <div class="flex items-center gap-4">
-                            <span class="material-symbols-outlined text-tertiary-amber">security</span>
-                            <h3 class="text-xl font-bold uppercase tracking-tight">Sec_Protocols</h3>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="flex items-center text-[10px] font-bold tracking-widest uppercase border-l-2 border-primary-neon/50 pl-3 py-1">
-                                <span>Malware Analysis</span>
-                            </div>
-                            <div class="flex items-center text-[10px] font-bold tracking-widest uppercase border-l-2 border-primary-neon/50 pl-3 py-1">
-                                <span>Network Security</span>
+                            <div class="modern-card p-6 bg-surface-raised">
+                                <div class="flex justify-between items-start mb-2 font-mono">
+                                    <h3 class="text-base font-bold text-white uppercase">Higher Secondary Certificate</h3>
+                                    <span class="text-xs text-zinc-400 font-bold">2020 — 2022</span>
+                                </div>
+                                <div class="text-xs text-on-surface-variant font-mono mb-2">Kathmandu, Nepal</div>
+                                <p class="text-xs text-on-surface-variant leading-relaxed">
+                                    Physics, Mathematics, and Computer Science fundamentals.
+                                </p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- CORE DEV STACK -->
-                    <div class="space-y-6">
-                        <div class="flex items-center gap-4">
-                            <span class="material-symbols-outlined text-secondary-cyan">terminal</span>
-                            <h3 class="text-xl font-bold uppercase tracking-tight">Core_Dev</h3>
+                    <!-- Languages -->
+                    <div>
+                        <div class="mb-4 flex items-center gap-3">
+                            <div class="h-0.5 w-12 bg-primary-neon"></div>
+                            <span class="text-primary-neon text-[10px] tracking-[0.4em] uppercase font-mono">COMMS_STACK</span>
                         </div>
-                        <div class="space-y-4">
-                            <div class="flex items-center text-[10px] font-bold tracking-widest uppercase border-l-2 border-primary-neon/50 pl-3 py-1">
-                                <span>Python / Automation</span>
+                        <h2 class="text-2xl font-bold text-white mb-6 uppercase font-mono">Languages &amp; Fluency</h2>
+
+                        <div class="modern-card p-6 space-y-5 bg-surface-raised">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5 font-mono">
+                                    <span class="text-white">ENGLISH</span>
+                                    <span class="text-primary-neon">C2 — PROFICIENT</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-surface-inset overflow-hidden border border-white/5">
+                                    <div class="h-full bg-primary-neon" style="width: 100%"></div>
+                                </div>
                             </div>
-                            <div class="flex items-center text-[10px] font-bold tracking-widest uppercase border-l-2 border-primary-neon/50 pl-3 py-1">
-                                <span>TypeScript / C++</span>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5 font-mono">
+                                    <span class="text-white">NEPALI</span>
+                                    <span class="text-primary-neon">C2 — NATIVE</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-surface-inset overflow-hidden border border-white/5">
+                                    <div class="h-full bg-primary-neon" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5 font-mono">
+                                    <span class="text-white">HINDI</span>
+                                    <span class="text-secondary-cyan">C1 — ADVANCED</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-surface-inset overflow-hidden border border-white/5">
+                                    <div class="h-full bg-secondary-cyan" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5 font-mono">
+                                    <span class="text-white">JAPANESE</span>
+                                    <span class="text-tertiary-amber">A2 — ELEMENTARY</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-surface-inset overflow-hidden border border-white/5">
+                                    <div class="h-full bg-tertiary-amber" style="width: 40%"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-
-
+            <!-- SECTION 4: CURRICULUM VITAE PREVIEW -->
+            <section class="py-16 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/10">
+                <div class="p-8 md:p-10 bg-surface-raised border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-mono text-primary-neon mb-2">
+                            <span class="material-symbols-outlined text-sm">verified_user</span>
+                            <span>OFFICIAL_DOCUMENT // VER_2.1</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white uppercase font-mono mb-2">Curriculum Vitae</h2>
+                        <p class="text-sm text-on-surface-variant max-w-lg leading-relaxed">
+                            Complete record of technical competencies, internships, education, and credentials available for recruiter evaluation.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4 w-full md:w-auto">
+                        <a href="certifications.html" class="btn-primary w-full sm:w-auto py-3">
+                            <span class="material-symbols-outlined text-sm">verified</span>
+                            <span>VIEW_CERTIFICATIONS</span>
+                        </a>
+                        <a href="cv.html" class="btn-secondary w-full sm:w-auto py-3">
+                            <span class="material-symbols-outlined text-sm">visibility</span>
+                            <span>VIEW_CV</span>
+                        </a>
+                        <a href="Newton_CV.pdf" download="Newton_Tiwari_CV.pdf" class="btn-secondary w-full sm:w-auto py-3">
+                            <span class="material-symbols-outlined text-sm">download</span>
+                            <span>DOWNLOAD_PDF</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
         </main>
 
         <!-- FOOTER -->
-        <footer id="main-footer" class="py-4 px-8 border-t border-white/5 flex justify-between items-center text-[10px] tracking-widest text-on-surface-variant/50 transition-all duration-300">
+        <footer id="main-footer" class="py-6 px-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[10px] tracking-widest text-on-surface-variant/50 font-mono mt-auto gap-4">
             <div>© 2026 NEWTON_TIWARI</div>
             <div class="flex gap-6">
-                <a href="https://github.com/Nwtnn" target="_blank" class="hover:text-primary-neon stepped-transition">GITHUB</a>
-                <a href="https://www.linkedin.com/in/newton-tiwari-7078a3263/" target="_blank" class="hover:text-primary-neon stepped-transition">LINKEDIN</a>
+                <a href="https://github.com/Nwtnn" target="_blank" rel="noopener noreferrer" class="hover:text-primary-neon stepped-transition">GITHUB</a>
+                <a href="https://www.linkedin.com/in/newton-tiwari-7078a3263/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-neon stepped-transition">LINKEDIN</a>
+                <a href="mailto:Nwtntiwari@gmail.com" class="hover:text-primary-neon stepped-transition">EMAIL</a>
             </div>
         </footer>
 

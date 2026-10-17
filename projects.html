@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Newton Tiwari</title>
-    <meta name="description" content="Newton Tiwari - Project Repository. Game development, security audits, and automation tools.">
-    <meta name="keywords" content="Newton Tiwari, Projects, Portfolio, Unity, Cyber Security">
+    <title>Projects & Research — Newton Tiwari</title>
+    <meta name="description" content="Technical projects and research by Newton Tiwari: Game development prototypes, malware analysis, security audit tooling, and backend systems.">
+    <meta name="keywords" content="Newton Tiwari, Projects, Unity, Game Development, Malware Analysis, Reverse Engineering, Cybersecurity, TypeScript, Backend">
+    
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="index.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
     <script>
         tailwind.config = {
             theme: {
@@ -22,202 +24,331 @@
                         'primary-neon': '#00ff41',
                         'secondary-cyan': '#9cf0ff',
                         'tertiary-amber': '#ffba38',
+                        'on-surface-variant': '#b9ccb2',
                     }
                 }
             }
         }
-
-        // Scroll Reveal logic
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('section');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            reveals.forEach(reveal => {
-                reveal.classList.add('reveal');
-                observer.observe(reveal);
-            });
-
-        });
     </script>
     <script src="system.js" defer></script>
-
-    <script>
-        if (localStorage.getItem('splashShown') || sessionStorage.getItem('splashShown') || window.name === 'splashShown' || document.cookie.includes('splashShown=true')) {
-            document.documentElement.classList.add('splash-hidden');
-        }
-    </script>
-    <style>
-        html.splash-hidden #splash-screen { display: none !important; animation: none !important; opacity: 0 !important; visibility: hidden !important; }
-    </style>
 </head>
-<body class="bg-surface text-on-surface selection:bg-primary-neon selection:text-black">
-    <!-- SPLASH SCREEN -->
-    <div id="splash-screen">
-                <div class="splash-name">Newton Tiwari</div>
-    </div>
-
-    
-    <!-- CRT SCANLINE OVERLAY -->
-    <div class="scanline-overlay"></div>
-
-    <!-- MAIN WRAPPER FOR FLICKER -->
-    <div class="crt-flicker min-h-screen">
+<body class="bg-[#131313] text-[#e5e2e1] selection:bg-primary-neon selection:text-black">
+    <div class="page-wrapper min-h-screen flex flex-col">
         
         <!-- HEADER / NAVIGATION -->
-        <header id="main-header" class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-sm border-b border-white/5 px-6 py-3 flex items-center gap-8 transition-all duration-300">
+        <header id="main-header" class="fixed top-0 w-full z-50 bg-[#131313]/90 backdrop-blur-sm border-b border-white/5 px-6 py-3.5 flex items-center gap-8 transition-all duration-300">
             <div class="flex items-center gap-4">
-                <span class="text-primary-neon font-bold tracking-widest sidebar-toggle hover:glow-primary transition-all whitespace-nowrap">[newton@portfolio ~]$</span>
-                <button id="mobile-menu-btn" aria-label="Open navigation">&#9776;</button>
+                <a href="index.html" class="text-primary-neon font-bold tracking-widest font-mono hover:glow-primary transition-all whitespace-nowrap text-sm">
+                    [newton@portfolio ~]$
+                </a>
+                <button id="mobile-menu-btn" aria-label="Open navigation" class="md:hidden text-primary-neon text-xl">&#9776;</button>
             </div>
             
             <!-- TOP NAVIGATION (DESKTOP) -->
-            <nav id="top-nav" class="hidden md:flex items-center gap-8 text-[10px] font-bold tracking-[0.2em] uppercase">
-                <a href="/" class="hover:text-primary-neon stepped-transition">HOME</a>
-                <a href="/projects" class="hover:text-primary-neon stepped-transition">PROJECTS</a>
-                <a href="/skills" class="hover:text-primary-neon stepped-transition">SKILLS</a>
-                <a href="/photos" class="hover:text-primary-neon stepped-transition">PHOTOS</a>
-                <a href="/activity" class="hover:text-tertiary-amber stepped-transition">ACTIVITY LOG</a>
-                <a href="/contact" class="hover:text-primary-neon stepped-transition">CONTACT</a>
+            <nav id="top-nav" class="hidden md:flex items-center gap-6 lg:gap-8 text-[11px] font-bold tracking-[0.2em] uppercase font-mono">
+                <a href="index.html" class="hover:text-primary-neon stepped-transition text-zinc-400">HOME</a>
+                <a href="projects.html" class="hover:text-primary-neon stepped-transition text-primary-neon">PROJECTS</a>
+                <a href="skills.html" class="hover:text-primary-neon stepped-transition text-zinc-400">SKILLS</a>
+                <a href="certifications.html" class="hover:text-primary-neon stepped-transition text-zinc-400">CERTIFICATIONS</a>
+                <a href="photos.html" class="hover:text-primary-neon stepped-transition text-zinc-400">PHOTOS</a>
+                <a href="activity.html" class="hover:text-tertiary-amber stepped-transition text-zinc-400">ACTIVITY LOG</a>
+                <a href="contact.html" class="hover:text-primary-neon stepped-transition text-zinc-400">CONTACT</a>
             </nav>
 
-            <div class="ml-auto flex items-center gap-4 text-xs system-status">
+            <div class="ml-auto flex items-center gap-4 text-xs font-mono">
+                <a href="Newton_CV.pdf" download="Newton_Tiwari_CV.pdf" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-surface-raised border border-primary-neon/30 text-primary-neon text-[10px] font-bold tracking-wider hover:bg-primary-neon hover:text-black transition-all">
+                    <span class="material-symbols-outlined text-xs">download</span>
+                    <span>CV_DOCUMENT</span>
+                </a>
                 <div class="flex items-center gap-2">
-                    <div class="w-2 h-2 bg-primary-neon shadow-[0_0_8px_#00ff41] animate-pulse"></div>
-                    <span class="text-primary-neon opacity-70">SYSTEM_ACTIVE</span>
+                    <div class="w-2 h-2 bg-primary-neon shadow-[0_0_8px_#00ff41] animate-pulse rounded-full"></div>
+                    <span class="text-primary-neon opacity-70 text-[10px] font-bold tracking-widest">SYSTEM_ACTIVE</span>
                 </div>
-                <span class="text-on-surface-variant opacity-50">V2.1.0</span>
+                <span class="text-on-surface-variant opacity-50 text-[10px]">V2.1.0</span>
             </div>
         </header>
 
-        <!-- SIDEBAR (FOR DESKTOP) -->
-        
-
-
-        <!-- MOBILE OVERLAY -->
+        <!-- MOBILE OVERLAY & DRAWER -->
         <div id="mobile-overlay"></div>
-
-        <!-- MOBILE DRAWER -->
-        <div id="mobile-drawer">
-            <div class="drawer-header">
-                <div class="drawer-name">NEWTON_TIWARI</div>
-                <div class="drawer-ver">VER_2.1.0</div>
-            </div>
-            <nav>
-                <a href="/"><span class="material-symbols-outlined">home</span> HOME</a>
-                <a href="/projects"><span class="material-symbols-outlined">grid_view</span> PROJECTS</a>
-                <a href="/skills"><span class="material-symbols-outlined">psychology</span> SKILLS</a>
-                <a href="/photos"><span class="material-symbols-outlined">photo_library</span> PHOTOS</a>
-                <a href="/activity"><span class="material-symbols-outlined">history</span> ACTIVITY LOG</a>
-                <div class="drawer-sub">
-                    <a href="/play"><span class="material-symbols-outlined">videogame_asset</span> GAME</a>
-                    <a href="/books"><span class="material-symbols-outlined">library_books</span> BOOKS</a>
-                    <a href="/research"><span class="material-symbols-outlined">description</span> RESEARCH</a>
+        <div id="mobile-drawer" class="p-6 flex flex-col justify-between">
+            <div>
+                <div class="drawer-header pb-4 border-b border-white/10 mb-6 flex justify-between items-center">
+                    <div>
+                        <div class="drawer-name font-mono font-bold text-primary-neon text-sm tracking-widest">NEWTON_TIWARI</div>
+                        <div class="drawer-ver font-mono text-[9px] text-on-surface-variant opacity-60">VER_2.1.0</div>
+                    </div>
+                    <button id="mobile-drawer-close" class="text-zinc-400 hover:text-white p-1">
+                        <span class="material-symbols-outlined text-lg">close</span>
+                    </button>
                 </div>
-                <a href="/contact"><span class="material-symbols-outlined">alternate_email</span> CONTACT</a>
-            </nav>
-            <div class="drawer-footer">
-                <a href="#" class="shutdown-trigger">
-                    <span class="material-symbols-outlined">power_settings_new</span> SYS_OFF
+                <nav class="flex flex-col gap-2 font-mono text-xs uppercase tracking-wider">
+                    <a href="index.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">home</span> HOME
+                    </a>
+                    <a href="projects.html" class="px-3 py-2 rounded text-primary-neon bg-primary-neon/10 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">grid_view</span> PROJECTS
+                    </a>
+                    <a href="skills.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">psychology</span> SKILLS
+                    </a>
+                    <a href="certifications.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">verified</span> CERTIFICATIONS
+                    </a>
+                    <a href="photos.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">photo_library</span> PHOTOS
+                    </a>
+                    <a href="activity.html" class="px-3 py-2 rounded text-zinc-300 hover:text-tertiary-amber flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">history</span> ACTIVITY LOG
+                    </a>
+                    <div class="pl-4 py-2 border-l border-white/10 flex flex-col gap-1 text-[11px] text-zinc-400">
+                        <a href="research.html" class="py-1 hover:text-primary-neon flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs">description</span> RESEARCH_&amp;_LABS
+                        </a>
+                    </div>
+                    <a href="contact.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">alternate_email</span> CONTACT
+                    </a>
+                </nav>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+                <a href="Newton_CV.pdf" download="Newton_Tiwari_CV.pdf" class="btn-primary w-full py-2.5 text-xs font-mono uppercase tracking-wider">
+                    <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD_CV
                 </a>
             </div>
         </div>
-        <!-- END MOBILE DRAWER -->
 
-        <!-- MAIN CONTENT AREA -->
-        <main id="main-content" class="relative">
-            <!-- DECORATIVE GRID -->
-            <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#00ff41 1px, transparent 1px); background-size: 40px 40px;"></div>
-
-
-            <!-- PROJECTS SECTION: REPOSITORY -->
-            <section id="projects" class="pt-8 pb-24 px-8 md:px-16 max-w-6xl mx-auto relative z-10">
-                <div class="mb-12 flex justify-between items-end">
-                    <div>
-                        <h2 class="text-3xl font-bold tracking-tighter uppercase mb-2">&gt; REPOSITORY</h2>
-                        <div class="h-0.5 w-24 bg-primary-neon/30"></div>
+        <!-- MAIN CONTENT -->
+        <main class="flex-grow pt-20 pb-20">
+            <section class="pt-8 px-6 md:px-16 max-w-6xl mx-auto">
+                <!-- Page Title Header -->
+                <div class="mb-10">
+                    <div class="mb-4 flex items-center gap-3">
+                        <div class="h-0.5 w-12 bg-primary-neon"></div>
+                        <span class="text-primary-neon text-[10px] tracking-[0.4em] uppercase font-mono">REPOSITORY // EXECUTION_MODULES</span>
                     </div>
-                    <div class="hidden md:flex gap-4 text-[10px] font-bold tracking-widest">
-                        <span class="text-primary-neon cursor-pointer border-b border-primary-neon pb-1">ALL_FILES</span>
-                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tighter uppercase mb-3 font-mono">
+                        ENGINEERING &amp; RESEARCH LOG
+                    </h1>
+                    <p class="text-on-surface-variant max-w-2xl text-sm md:text-base leading-relaxed">
+                        Curated systems catalog spanning 3D game engine mechanics, reverse engineering research, cybersecurity assessment frameworks, and scalable backend infrastructure.
+                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- PROJECT 1: FPS (REFINED) -->
-                    <div class="bg-surface-inset border border-white/5 p-6 relative group overflow-hidden">
-                        <div class="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-100 group-hover:text-primary-neon transition-all">
-                            <span class="material-symbols-outlined">videogame_asset</span>
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2 mb-10 pb-6 border-b border-white/10 font-mono text-xs">
+                    <button data-filter="all" class="px-4 py-1.5 rounded bg-primary-neon/15 text-primary-neon border border-primary-neon/40 font-bold uppercase tracking-wider transition-all">
+                        ALL_PROJECTS
+                    </button>
+                    <button data-filter="cybersec" class="px-4 py-1.5 rounded text-on-surface-variant border border-white/10 hover:border-primary-neon hover:text-primary-neon uppercase tracking-wider transition-all">
+                        CYBERSECURITY
+                    </button>
+                    <button data-filter="gamedev" class="px-4 py-1.5 rounded text-on-surface-variant border border-white/10 hover:border-primary-neon hover:text-primary-neon uppercase tracking-wider transition-all">
+                        GAME_DEVELOPMENT
+                    </button>
+                    <button data-filter="backend" class="px-4 py-1.5 rounded text-on-surface-variant border border-white/10 hover:border-primary-neon hover:text-primary-neon uppercase tracking-wider transition-all">
+                        BACKEND_&amp;_SYSTEMS
+                    </button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- PROJECT 1: FPS PROTO (Game Dev) -->
+                    <div data-category="gamedev" class="modern-card p-6 md:p-8 flex flex-col justify-between transition-all duration-200 bg-surface-raised">
+                        <div>
+                            <div class="flex items-center justify-between mb-4 font-mono">
+                                <span class="tech-badge tech-badge-primary">ID_055: FPS_PROTO</span>
+                                <span class="text-[11px] text-on-surface-variant opacity-60">UNITY 3D / C#</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white uppercase tracking-tight mb-3 font-mono">
+                                FPS Mechanics &amp; Ballistics Prototype
+                            </h2>
+                            <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                                A high-performance 3D first-person shooter framework developed in Unity. Designed from the ground up focusing on responsive weapon handling, procedural camera recoil patterns, raycast ballistics with surface penetration metrics, dynamic reload states, and spatial physics interactions.
+                            </p>
+                            <div class="space-y-2 mb-6 text-xs text-[#e5e2e1] font-mono bg-surface-inset p-3.5 rounded border border-white/5">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-primary-neon font-bold">✓</span>
+                                    <span>Modular weapon architecture (ScriptableObjects)</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-primary-neon font-bold">✓</span>
+                                    <span>Procedural recoil curves &amp; spring physics</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-primary-neon font-bold">✓</span>
+                                    <span>Layered raycast collision &amp; bullet impact VFX</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-[9px] text-primary-neon tracking-[0.3em] mb-4 uppercase">ID_055: FPS_PROTO</div>
-                        <h4 class="text-lg font-bold mb-2 uppercase">First person shooter</h4>
-                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-3">
-                            A fast-paced first-person shooter prototype developed with a focus on weapon mechanics and immersive environmental interaction.
-                        </p>
-                        <a href="https://github.com/Nwtnn/Game-Development" target="_blank" class="text-[10px] font-bold text-primary-neon flex items-center gap-2 hover:opacity-70">
-                            VIEW_SOURCE <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                        </a>
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="tech-badge tech-badge-primary">Unity 3D</span>
+                                <span class="tech-badge">C#</span>
+                                <span class="tech-badge">HLSL Shaders</span>
+                                <span class="tech-badge">Physics Engine</span>
+                                <span class="tech-badge">Vector Math</span>
+                            </div>
+                            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                                <a href="https://github.com/Nwtnn/Game-Development" target="_blank" rel="noopener noreferrer" class="btn-primary py-2 text-xs">
+                                    <span>VIEW_SOURCE</span>
+                                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                                <span class="text-xs font-mono text-primary-neon font-bold">ACTIVE_REPO</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- PROJECT 2: MALWARE ANALYSIS (NEW) -->
-                    <div class="bg-surface-inset border border-white/5 p-6 relative group overflow-hidden">
-                        <div class="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-100 group-hover:text-tertiary-amber transition-all">
-                            <span class="material-symbols-outlined">bug_report</span>
+                    <!-- PROJECT 2: MALWARE ANALYSIS (Cybersec) -->
+                    <div data-category="cybersec" class="modern-card p-6 md:p-8 flex flex-col justify-between transition-all duration-200 bg-surface-raised">
+                        <div>
+                            <div class="flex items-center justify-between mb-4 font-mono">
+                                <span class="tech-badge tech-badge-cyan">ID_060: MAL_RESEARCH</span>
+                                <span class="text-[11px] text-on-surface-variant opacity-60">x86 / GHIDRA</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white uppercase tracking-tight mb-3 font-mono">
+                                Malware Analysis &amp; Reverse Engineering
+                            </h2>
+                            <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                                An active repository documenting static and dynamic malware analysis techniques. Includes reverse engineering of malicious Windows binaries, PE structure inspection, decompilation with Ghidra and IDA Pro, API call tracing, memory forensics, and threat classification reports.
+                            </p>
+                            <div class="space-y-2 mb-6 text-xs text-[#e5e2e1] font-mono bg-surface-inset p-3.5 rounded border border-white/5">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-secondary-cyan font-bold">✓</span>
+                                    <span>PE header analysis &amp; import address table parsing</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-secondary-cyan font-bold">✓</span>
+                                    <span>Control flow decompilation &amp; obfuscation unpacking</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-secondary-cyan font-bold">✓</span>
+                                    <span>YARA signature generation &amp; threat reports</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-[9px] text-tertiary-amber tracking-[0.3em] mb-4 uppercase">ID_060: MAL_RESEARCH</div>
-                        <h4 class="text-lg font-bold mb-2 uppercase">Malware Analysis</h4>
-                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-3">
-                            Research and documentation focusing on malware analysis, reverse engineering, and security threat reports.
-                        </p>
-                        <a href="https://github.com/Nwtnn/Malware-Analysis" target="_blank" class="text-[10px] font-bold text-tertiary-amber flex items-center gap-2 hover:opacity-70">
-                            VIEW_SOURCE <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                        </a>
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="tech-badge tech-badge-cyan">Ghidra</span>
+                                <span class="tech-badge">x86/x64 ASM</span>
+                                <span class="tech-badge">IDA Pro</span>
+                                <span class="tech-badge">GDB</span>
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">YARA</span>
+                            </div>
+                            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                                <a href="https://github.com/Nwtnn/Malware-Analysis" target="_blank" rel="noopener noreferrer" class="btn-primary py-2 text-xs">
+                                    <span>VIEW_RESEARCH</span>
+                                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                                <span class="text-xs font-mono text-secondary-cyan font-bold">SECURITY_LOG</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- PROJECT 3: CS METHODOLOGY (NEW) -->
-                    <div class="bg-surface-inset border border-white/5 p-6 relative group overflow-hidden">
-                        <div class="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-100 group-hover:text-tertiary-amber transition-all">
-                            <span class="material-symbols-outlined">policy</span>
+                    <!-- PROJECT 3: CS METHODOLOGY (Cybersec / Backend) -->
+                    <div data-category="cybersec backend" class="modern-card p-6 md:p-8 flex flex-col justify-between transition-all duration-200 bg-surface-raised">
+                        <div>
+                            <div class="flex items-center justify-between mb-4 font-mono">
+                                <span class="tech-badge tech-badge-amber">ID_061: SEC_METHOD</span>
+                                <span class="text-[11px] text-on-surface-variant opacity-60">PYTHON / BASH</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white uppercase tracking-tight mb-3 font-mono">
+                                Cybersecurity Assessment &amp; Tooling
+                            </h2>
+                            <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                                Practical implementations of defensive security protocols and tactical offensive assessment methodologies. Contains automation scripts for network reconnaissance, banner grabbing, OWASP Top 10 web vulnerability audits, and system configuration hardening.
+                            </p>
+                            <div class="space-y-2 mb-6 text-xs text-[#e5e2e1] font-mono bg-surface-inset p-3.5 rounded border border-white/5">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-tertiary-amber font-bold">✓</span>
+                                    <span>Automated port enumeration &amp; service fingerprinting</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-tertiary-amber font-bold">✓</span>
+                                    <span>OWASP vulnerability scanning routines</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-tertiary-amber font-bold">✓</span>
+                                    <span>Linux privilege escalation audit checklists</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-[9px] text-tertiary-amber tracking-[0.3em] mb-4 uppercase">ID_061: SEC_METHOD</div>
-                        <h4 class="text-lg font-bold mb-2 uppercase">CS Methodology</h4>
-                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-3">
-                            Implementation of standard Cyber Security methodologies and tactical security practices.
-                        </p>
-                        <a href="https://github.com/Nwtnn/CS" target="_blank" class="text-[10px] font-bold text-tertiary-amber flex items-center gap-2 hover:opacity-70">
-                            VIEW_SOURCE <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                        </a>
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="tech-badge tech-badge-amber">Python</span>
+                                <span class="tech-badge">Bash Scripting</span>
+                                <span class="tech-badge">Nmap</span>
+                                <span class="tech-badge">Burp Suite</span>
+                                <span class="tech-badge">Linux Hardening</span>
+                            </div>
+                            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                                <a href="https://github.com/Nwtnn/CS" target="_blank" rel="noopener noreferrer" class="btn-primary py-2 text-xs">
+                                    <span>VIEW_SOURCE</span>
+                                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                                <span class="text-xs font-mono text-tertiary-amber font-bold">AUDIT_SUITE</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- PROJECT 4: HEALTH SYSTEM (NEW) -->
-                    <div class="bg-surface-inset border border-white/5 p-6 relative group overflow-hidden">
-                        <div class="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-100 group-hover:text-secondary-cyan transition-all">
-                            <span class="material-symbols-outlined">terminal</span>
+                    <!-- PROJECT 4: HEALTH SYSTEM BACKEND (Backend) -->
+                    <div data-category="backend" class="modern-card p-6 md:p-8 flex flex-col justify-between transition-all duration-200 bg-surface-raised">
+                        <div>
+                            <div class="flex items-center justify-between mb-4 font-mono">
+                                <span class="tech-badge tech-badge-cyan">ID_062: SYS_BACKEND</span>
+                                <span class="text-[11px] text-on-surface-variant opacity-60">TYPESCRIPT / NODE</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white uppercase tracking-tight mb-3 font-mono">
+                                Health Reporting System Backend
+                            </h2>
+                            <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                                A robust, type-safe REST API server engineered for clinical healthcare reporting. Built with TypeScript and Node.js using layered architecture patterns, complete with JSON Web Token (JWT) authentication, strict schema validation, and role-based access control (RBAC).
+                            </p>
+                            <div class="space-y-2 mb-6 text-xs text-[#e5e2e1] font-mono bg-surface-inset p-3.5 rounded border border-white/5">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-secondary-cyan font-bold">✓</span>
+                                    <span>Role-Based Access Control (Admin, Doctor, Patient)</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-secondary-cyan font-bold">✓</span>
+                                    <span>Secure password hashing &amp; token invalidation</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-secondary-cyan font-bold">✓</span>
+                                    <span>Input sanitization &amp; automated error middleware</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-[9px] text-secondary-cyan tracking-[0.3em] mb-4 uppercase">ID_062: SYS_BACKEND</div>
-                        <h4 class="text-lg font-bold mb-2 uppercase">Health Backend</h4>
-                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-3">
-                            A robust health reporting system backend developed with TypeScript and modern architectural patterns.
-                        </p>
-                        <a href="https://github.com/Nwtnn/health-system-backend" target="_blank" class="text-[10px] font-bold text-secondary-cyan flex items-center gap-2 hover:opacity-70">
-                            VIEW_SOURCE <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                        </a>
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="tech-badge tech-badge-cyan">TypeScript</span>
+                                <span class="tech-badge">Node.js</span>
+                                <span class="tech-badge">Express</span>
+                                <span class="tech-badge">REST API</span>
+                                <span class="tech-badge">JWT / Auth</span>
+                            </div>
+                            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                                <a href="https://github.com/Nwtnn/health-system-backend" target="_blank" rel="noopener noreferrer" class="btn-primary py-2 text-xs">
+                                    <span>VIEW_SOURCE</span>
+                                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                                <span class="text-xs font-mono text-secondary-cyan font-bold">BACKEND_CORE</span>
+                            </div>
+                        </div>
                     </div>
+
                 </div>
             </section>
-
         </main>
 
         <!-- FOOTER -->
-        <footer id="main-footer" class="py-4 px-8 border-t border-white/5 flex justify-between items-center text-[10px] tracking-widest text-on-surface-variant/50 transition-all duration-300">
+        <footer id="main-footer" class="py-6 px-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[10px] tracking-widest text-on-surface-variant/50 font-mono mt-auto gap-4">
             <div>© 2026 NEWTON_TIWARI</div>
             <div class="flex gap-6">
-                <a href="https://github.com/Nwtnn" target="_blank" class="hover:text-primary-neon stepped-transition">GITHUB</a>
-                <a href="https://www.linkedin.com/in/newton-tiwari-7078a3263/" target="_blank" class="hover:text-primary-neon stepped-transition">LINKEDIN</a>
+                <a href="https://github.com/Nwtnn" target="_blank" rel="noopener noreferrer" class="hover:text-primary-neon stepped-transition">GITHUB</a>
+                <a href="https://www.linkedin.com/in/newton-tiwari-7078a3263/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-neon stepped-transition">LINKEDIN</a>
+                <a href="mailto:Nwtntiwari@gmail.com" class="hover:text-primary-neon stepped-transition">EMAIL</a>
             </div>
         </footer>
 

@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Newton Tiwari</title>
-    <meta name="description" content="Newton Tiwari - Photo Gallery. Visual collection of projects, captures, and digital art.">
-    <meta name="keywords" content="Newton Tiwari, Photos, Gallery, Visuals, Portfolio">
+    <title>Visuals & Archive — Newton Tiwari</title>
+    <meta name="description" content="Visual collection of projects, captures, and digital art by Newton Tiwari.">
+    <meta name="keywords" content="Newton Tiwari, Photos, Gallery, Visuals, DOOM">
+    
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
     <script src="https://v8.js-dos.com/latest/js-dos.js"></script>
-
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
     <script>
         tailwind.config = {
             theme: {
@@ -25,174 +26,166 @@
                         'primary-neon': '#00ff41',
                         'secondary-cyan': '#9cf0ff',
                         'tertiary-amber': '#ffba38',
+                        'on-surface-variant': '#b9ccb2',
                     }
                 }
             }
         }
-
-        // Scroll Reveal logic
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('section');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            reveals.forEach(reveal => {
-                reveal.classList.add('reveal');
-                observer.observe(reveal);
-            });
-
-        });
     </script>
     <script src="system.js" defer></script>
-
-    <script>
-        if (localStorage.getItem('splashShown') || sessionStorage.getItem('splashShown') || window.name === 'splashShown' || document.cookie.includes('splashShown=true')) {
-            document.documentElement.classList.add('splash-hidden');
-        }
-    </script>
-    <style>
-        html.splash-hidden #splash-screen { display: none !important; animation: none !important; opacity: 0 !important; visibility: hidden !important; }
-    </style>
 </head>
-<body class="bg-surface text-on-surface selection:bg-primary-neon selection:text-black">
-    <!-- SPLASH SCREEN -->
-    <div id="splash-screen">
-                <div class="splash-name">Newton Tiwari</div>
-    </div>
-
-    
-    <!-- CRT SCANLINE OVERLAY -->
-    <div class="scanline-overlay"></div>
-
-    <!-- MAIN WRAPPER FOR FLICKER -->
-    <div class="crt-flicker min-h-screen">
+<body class="bg-[#131313] text-[#e5e2e1] selection:bg-primary-neon selection:text-black">
+    <div class="page-wrapper min-h-screen flex flex-col">
         
         <!-- HEADER / NAVIGATION -->
-        <header id="main-header" class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-sm border-b border-white/5 px-6 py-3 flex items-center gap-8 transition-all duration-300">
+        <header id="main-header" class="fixed top-0 w-full z-50 bg-[#131313]/90 backdrop-blur-sm border-b border-white/5 px-6 py-3.5 flex items-center gap-8 transition-all duration-300">
             <div class="flex items-center gap-4">
-                <span class="text-primary-neon font-bold tracking-widest sidebar-toggle hover:glow-primary transition-all whitespace-nowrap">[newton@portfolio ~]$</span>
-                <button id="mobile-menu-btn" aria-label="Open navigation">&#9776;</button>
+                <a href="index.html" class="text-primary-neon font-bold tracking-widest font-mono hover:glow-primary transition-all whitespace-nowrap text-sm">
+                    [newton@portfolio ~]$
+                </a>
+                <button id="mobile-menu-btn" aria-label="Open navigation" class="md:hidden text-primary-neon text-xl">&#9776;</button>
             </div>
             
             <!-- TOP NAVIGATION (DESKTOP) -->
-            <nav id="top-nav" class="hidden md:flex items-center gap-8 text-[10px] font-bold tracking-[0.2em] uppercase">
-                <a href="/" class="hover:text-primary-neon stepped-transition">HOME</a>
-                <a href="/projects" class="hover:text-primary-neon stepped-transition">PROJECTS</a>
-                <a href="/skills" class="hover:text-primary-neon stepped-transition">SKILLS</a>
-                <a href="/photos" class="hover:text-primary-neon stepped-transition">PHOTOS</a>
-                <a href="/activity" class="hover:text-tertiary-amber stepped-transition">ACTIVITY LOG</a>
-                <a href="/contact" class="hover:text-primary-neon stepped-transition">CONTACT</a>
+            <nav id="top-nav" class="hidden md:flex items-center gap-6 lg:gap-8 text-[11px] font-bold tracking-[0.2em] uppercase font-mono">
+                <a href="index.html" class="hover:text-primary-neon stepped-transition text-zinc-400">HOME</a>
+                <a href="projects.html" class="hover:text-primary-neon stepped-transition text-zinc-400">PROJECTS</a>
+                <a href="skills.html" class="hover:text-primary-neon stepped-transition text-zinc-400">SKILLS</a>
+                <a href="certifications.html" class="hover:text-primary-neon stepped-transition text-zinc-400">CERTIFICATIONS</a>
+                <a href="photos.html" class="hover:text-primary-neon stepped-transition text-primary-neon">PHOTOS</a>
+                <a href="activity.html" class="hover:text-tertiary-amber stepped-transition text-zinc-400">ACTIVITY LOG</a>
+                <a href="contact.html" class="hover:text-primary-neon stepped-transition text-zinc-400">CONTACT</a>
             </nav>
 
-            <div class="ml-auto flex items-center gap-4 text-xs system-status">
+            <div class="ml-auto flex items-center gap-4 text-xs font-mono">
+                <a href="Newton_CV.pdf" download="Newton_Tiwari_CV.pdf" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-surface-raised border border-primary-neon/30 text-primary-neon text-[10px] font-bold tracking-wider hover:bg-primary-neon hover:text-black transition-all">
+                    <span class="material-symbols-outlined text-xs">download</span>
+                    <span>CV_DOCUMENT</span>
+                </a>
                 <div class="flex items-center gap-2">
-                    <div class="w-2 h-2 bg-primary-neon shadow-[0_0_8px_#00ff41] animate-pulse"></div>
-                    <span class="text-primary-neon opacity-70">SYSTEM_ACTIVE</span>
+                    <div class="w-2 h-2 bg-primary-neon shadow-[0_0_8px_#00ff41] animate-pulse rounded-full"></div>
+                    <span class="text-primary-neon opacity-70 text-[10px] font-bold tracking-widest">SYSTEM_ACTIVE</span>
                 </div>
-                <span class="text-on-surface-variant opacity-50">V2.1.0</span>
+                <span class="text-on-surface-variant opacity-50 text-[10px]">V2.1.0</span>
             </div>
         </header>
 
-        <!-- SIDEBAR (FOR DESKTOP) -->
-        
-
-
-        <!-- MOBILE OVERLAY -->
+        <!-- MOBILE OVERLAY & DRAWER -->
         <div id="mobile-overlay"></div>
-
-        <!-- MOBILE DRAWER -->
-        <div id="mobile-drawer">
-            <div class="drawer-header">
-                <div class="drawer-name">NEWTON_TIWARI</div>
-                <div class="drawer-ver">VER_2.1.0</div>
-            </div>
-            <nav>
-                <a href="/"><span class="material-symbols-outlined">home</span> HOME</a>
-                <a href="/projects"><span class="material-symbols-outlined">grid_view</span> PROJECTS</a>
-                <a href="/skills"><span class="material-symbols-outlined">psychology</span> SKILLS</a>
-                <a href="/photos"><span class="material-symbols-outlined">photo_library</span> PHOTOS</a>
-                <a href="/activity"><span class="material-symbols-outlined">history</span> ACTIVITY LOG</a>
-                <div class="drawer-sub">
-                    <a href="/play"><span class="material-symbols-outlined">videogame_asset</span> GAME</a>
-                    <a href="/books"><span class="material-symbols-outlined">library_books</span> BOOKS</a>
-                    <a href="/research"><span class="material-symbols-outlined">description</span> RESEARCH</a>
+        <div id="mobile-drawer" class="p-6 flex flex-col justify-between">
+            <div>
+                <div class="drawer-header pb-4 border-b border-white/10 mb-6 flex justify-between items-center">
+                    <div>
+                        <div class="drawer-name font-mono font-bold text-primary-neon text-sm tracking-widest">NEWTON_TIWARI</div>
+                        <div class="drawer-ver font-mono text-[9px] text-on-surface-variant opacity-60">VER_2.1.0</div>
+                    </div>
+                    <button id="mobile-drawer-close" class="text-zinc-400 hover:text-white p-1">
+                        <span class="material-symbols-outlined text-lg">close</span>
+                    </button>
                 </div>
-                <a href="/contact"><span class="material-symbols-outlined">alternate_email</span> CONTACT</a>
-            </nav>
-            <div class="drawer-footer">
-                <a href="#" class="shutdown-trigger">
-                    <span class="material-symbols-outlined">power_settings_new</span> SYS_OFF
+                <nav class="flex flex-col gap-2 font-mono text-xs uppercase tracking-wider">
+                    <a href="index.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">home</span> HOME
+                    </a>
+                    <a href="projects.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">grid_view</span> PROJECTS
+                    </a>
+                    <a href="skills.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">psychology</span> SKILLS
+                    </a>
+                    <a href="certifications.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">verified</span> CERTIFICATIONS
+                    </a>
+                    <a href="photos.html" class="px-3 py-2 rounded text-primary-neon bg-primary-neon/10 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">photo_library</span> PHOTOS
+                    </a>
+                    <a href="activity.html" class="px-3 py-2 rounded text-zinc-300 hover:text-tertiary-amber flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">history</span> ACTIVITY LOG
+                    </a>
+                    <div class="pl-4 py-2 border-l border-white/10 flex flex-col gap-1 text-[11px] text-zinc-400">
+                        <a href="research.html" class="py-1 hover:text-primary-neon flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs">description</span> RESEARCH_&amp;_LABS
+                        </a>
+                    </div>
+                    <a href="contact.html" class="px-3 py-2 rounded text-zinc-300 hover:text-primary-neon flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm">alternate_email</span> CONTACT
+                    </a>
+                </nav>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+                <a href="Newton_CV.pdf" download="Newton_Tiwari_CV.pdf" class="btn-primary w-full py-2.5 text-xs font-mono uppercase tracking-wider">
+                    <span class="material-symbols-outlined text-sm">download</span> DOWNLOAD_CV
                 </a>
             </div>
         </div>
-        <!-- END MOBILE DRAWER -->
 
-        <!-- MAIN CONTENT AREA -->
-        <main id="main-content" class="relative">
-            <!-- DECORATIVE GRID -->
-            <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#00ff41 1px, transparent 1px); background-size: 40px 40px;"></div>
-
-
-
-            <!-- PHOTO GALLERY SECTION: PHOTOS -->
-            <section id="photos" class="pt-8 pb-24 px-8 md:px-16 max-w-6xl mx-auto relative z-10">
+        <!-- MAIN CONTENT -->
+        <main class="flex-grow pt-20 pb-20">
+            <section class="pt-8 px-6 md:px-16 max-w-6xl mx-auto">
                 <div class="mb-12">
-                    <h2 class="text-3xl font-bold tracking-tighter uppercase mb-2">&gt; PHOTO_GALLERY</h2>
-                    <div class="h-0.5 w-24 bg-primary-neon/30"></div>
+                    <div class="mb-4 flex items-center gap-3">
+                        <div class="h-0.5 w-12 bg-primary-neon"></div>
+                        <span class="text-primary-neon text-[10px] tracking-[0.4em] uppercase font-mono">PHOTO_GALLERY // MEDIA_ARCHIVE</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tighter uppercase mb-3 font-mono">
+                        GALLERY &amp; EMULATION
+                    </h1>
+                    <p class="text-on-surface-variant max-w-2xl text-sm md:text-base leading-relaxed">
+                        Visual collections, retro engine testbeds, and interactive DOS WebAssembly implementations.
+                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- DOOM CARD -->
-                    <div class="aspect-square bg-surface-inset border border-white/5 overflow-hidden group cursor-pointer relative" onclick="openDoom()">
-                        <!-- DOOM cover photo -->
-                        <img src="DOOM.jpg" alt="DOOM Cover" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
-                        <div class="absolute inset-0 bg-black/50 flex flex-col items-center justify-center transition-all duration-500 group-hover:bg-black/20">
-                            <span class="text-4xl font-black text-primary-neon glow-primary mb-2 tracking-widest drop-shadow-[0_0_15px_rgba(0,255,65,0.8)]">DOOM</span>
-                            <span class="text-[10px] uppercase font-bold text-on-surface-variant tracking-[0.3em] opacity-80 group-hover:text-primary-neon group-hover:opacity-100 transition-colors">&gt; EXECUTE_PLAY</span>
+                    <div onclick="openDoom()" class="modern-card overflow-hidden group cursor-pointer relative aspect-square bg-surface-raised border border-white/10">
+                        <img src="DOOM.jpg" alt="DOOM Cover" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-6">
+                            <span class="text-[10px] font-mono font-bold text-primary-neon uppercase tracking-widest mb-1">&gt; EXECUTE_PLAY</span>
+                            <h3 class="text-4xl font-extrabold text-white uppercase font-mono mb-2 tracking-wider">DOOM</h3>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-primary-neon group-hover:underline">
+                                <span>LAUNCH_SHAREWARE_V8</span>
+                                <span class="material-symbols-outlined text-sm">play_arrow</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="aspect-square bg-surface-inset border border-white/5 overflow-hidden group">
-                        <div class="w-full h-full bg-surface-raised flex items-center justify-center text-[10px] opacity-20 uppercase font-bold group-hover:opacity-100 transition-opacity">IMG_DATA_01</div>
+
+                    <div class="modern-card p-6 aspect-square flex flex-col items-center justify-center text-center text-on-surface-variant bg-surface-raised border border-dashed border-white/10">
+                        <span class="material-symbols-outlined text-3xl mb-2 text-primary-neon opacity-50">image</span>
+                        <div class="text-xs font-mono uppercase tracking-wider font-bold">MEDIA_SLOT_01</div>
+                        <div class="text-[10px] opacity-50 mt-1 font-mono">Visual assets archive</div>
                     </div>
-                    <div class="aspect-square bg-surface-inset border border-white/5 overflow-hidden group">
-                        <div class="w-full h-full bg-surface-raised flex items-center justify-center text-[10px] opacity-20 uppercase font-bold group-hover:opacity-100 transition-opacity">IMG_DATA_02</div>
-                    </div>
-                    <div class="aspect-square bg-surface-inset border border-white/5 overflow-hidden group">
-                        <div class="w-full h-full bg-surface-raised flex items-center justify-center text-[10px] opacity-20 uppercase font-bold group-hover:opacity-100 transition-opacity">IMG_DATA_03</div>
+
+                    <div class="modern-card p-6 aspect-square flex flex-col items-center justify-center text-center text-on-surface-variant bg-surface-raised border border-dashed border-white/10">
+                        <span class="material-symbols-outlined text-3xl mb-2 text-secondary-cyan opacity-50">developer_board</span>
+                        <div class="text-xs font-mono uppercase tracking-wider font-bold">MEDIA_SLOT_02</div>
+                        <div class="text-[10px] opacity-50 mt-1 font-mono">Hardware benchmarks &amp; shaders</div>
                     </div>
                 </div>
             </section>
-
-
-
         </main>
 
         <!-- FOOTER -->
-        <footer id="main-footer" class="py-4 px-8 border-t border-white/5 flex justify-between items-center text-[10px] tracking-widest text-on-surface-variant/50 transition-all duration-300">
+        <footer id="main-footer" class="py-6 px-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[10px] tracking-widest text-on-surface-variant/50 font-mono mt-auto gap-4">
             <div>© 2026 NEWTON_TIWARI</div>
             <div class="flex gap-6">
-                <a href="https://github.com/Nwtnn" target="_blank" class="hover:text-primary-neon stepped-transition">GITHUB</a>
-                <a href="https://www.linkedin.com/in/newton-tiwari-7078a3263/" target="_blank" class="hover:text-primary-neon stepped-transition">LINKEDIN</a>
+                <a href="https://github.com/Nwtnn" target="_blank" rel="noopener noreferrer" class="hover:text-primary-neon stepped-transition">GITHUB</a>
+                <a href="https://www.linkedin.com/in/newton-tiwari-7078a3263/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-neon stepped-transition">LINKEDIN</a>
+                <a href="mailto:Nwtntiwari@gmail.com" class="hover:text-primary-neon stepped-transition">EMAIL</a>
             </div>
         </footer>
 
     </div>
 
     <!-- DOOM MODAL -->
-    <div id="doom-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:#000;flex-direction:column;opacity:0;transition:opacity 0.4s ease;">
-        <div style="width:100%;height:48px;flex-shrink:0;background:#0e0e0e;border-bottom:1px solid rgba(0,255,65,0.3);display:flex;align-items:center;justify-content:space-between;padding:0 24px;">
-            <div style="display:flex;align-items:center;gap:16px;">
-                <span style="color:#00ff41;font-weight:700;letter-spacing:0.15em;font-size:14px;text-shadow:0 0 8px #00ff41;">DOOM_SHAREWARE</span>
-                <span style="font-size:10px;text-transform:uppercase;opacity:0.5;letter-spacing:0.2em;">&gt; JS_DOS_V8</span>
+    <div id="doom-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:#0e0e0e;flex-direction:column;opacity:0;transition:opacity 0.3s ease;">
+        <div style="width:100%;height:54px;flex-shrink:0;background:#1c1b1b;border-bottom:1px solid rgba(0,255,65,0.3);display:flex;align-items:center;justify-content:space-between;padding:0 24px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <span style="color:#00ff41;font-weight:700;font-size:14px;font-family:monospace;letter-spacing:0.1em;">DOOM_SHAREWARE</span>
+                <span style="font-size:11px;color:#b9ccb2;font-family:monospace;">&gt; JS_DOS_V8</span>
             </div>
-            <button onclick="closeDoom()" style="color:#00ff41;background:transparent;border:1px solid rgba(0,255,65,0.3);padding:4px 12px;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;" onmouseover="this.style.background='rgba(127,0,0,0.5)'" onmouseout="this.style.background='transparent'">TERMINATE_SESSION</button>
+            <button onclick="closeDoom()" style="color:#00ff41;background:transparent;border:1px solid rgba(0,255,65,0.3);padding:6px 14px;font-size:11px;font-weight:700;font-family:monospace;cursor:pointer;text-transform:uppercase;">TERMINATE_SESSION</button>
         </div>
-        <div id="doom-container" style="flex:1;position:relative;overflow:hidden;">
+        <div id="doom-container" style="flex:1;position:relative;overflow:hidden;background:#000;">
             <div id="dos" style="width:100%;height:100%;"></div>
         </div>
     </div>
@@ -202,24 +195,20 @@
 
         function openDoom() {
             const modal = document.getElementById('doom-modal');
-            // Show as flex FIRST so the layout engine gives it real dimensions
             modal.style.display = 'flex';
 
-            // Double rAF: first frame applies display:flex, second frame layout is settled
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
-                    // Fade in
                     modal.style.opacity = '1';
 
                     if (!dosInstance) {
                         const dosDiv = document.getElementById('dos');
-                        // Explicitly size the dos div to fill the container
                         const container = document.getElementById('doom-container');
                         dosDiv.style.width = container.clientWidth + 'px';
                         dosDiv.style.height = container.clientHeight + 'px';
 
                         dosInstance = Dos(dosDiv, {
-                            url: "/doom.jsdos",
+                            url: "doom.jsdos",
                             autoStart: true,
                             kiosk: false,
                         });
@@ -233,17 +222,15 @@
             modal.style.opacity = '0';
             setTimeout(() => {
                 modal.style.display = 'none';
-                // Destroy the instance and reset so it reinitializes fresh next open
                 if (dosInstance) {
                     try { dosInstance.stop(); } catch(e) {}
                     dosInstance = null;
-                    // Clear the dos div so js-dos doesn't see stale canvas
                     const dosDiv = document.getElementById('dos');
                     dosDiv.innerHTML = '';
                     dosDiv.style.width = '100%';
                     dosDiv.style.height = '100%';
                 }
-            }, 400);
+            }, 300);
         }
     </script>
 </body>
