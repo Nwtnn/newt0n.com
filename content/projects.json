@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "malware-analysis-reverse-engineering",
+    "title": "Malware Analysis & Reverse Engineering",
+    "area": "cybersec",
+    "summary": "An active repository documenting static and dynamic malware analysis techniques. Includes reverse engineering of malicious Windows binaries, PE structure inspection, decompilation with Ghidra and IDA Pro, API call tracing, memory forensics, and threat classification reports.",
+    "points": [
+      "PE header analysis & import address table parsing",
+      "Control flow decompilation & obfuscation unpacking",
+      "YARA signature generation & threat reports"
+    ],
+    "tags": [
+      "Ghidra",
+      "x86/x64 ASM",
+      "IDA Pro",
+      "GDB",
+      "Python",
+      "YARA"
+    ],
+    "repo": "https://github.com/Nwtnn/Malware-Analysis"
+  },
+  {
+    "slug": "cybersecurity-assessment-tooling",
+    "title": "Cybersecurity Assessment & Tooling",
+    "area": "cybersec backend",
+    "summary": "Practical implementations of defensive security protocols and tactical offensive assessment methodologies. Contains automation scripts for network reconnaissance, banner grabbing, OWASP Top 10 web vulnerability audits, and system configuration hardening.",
+    "points": [
+      "Automated port enumeration & service fingerprinting",
+      "OWASP vulnerability scanning routines",
+      "Linux privilege escalation audit checklists"
+    ],
+    "tags": [
+      "Python",
+      "Bash Scripting",
+      "Nmap",
+      "Burp Suite",
+      "Linux Hardening"
+    ],
+    "repo": "https://github.com/Nwtnn/CS"
+  },
+  {
+    "slug": "fps-mechanics-ballistics-prototype",
+    "title": "FPS Mechanics & Ballistics Prototype",
+    "area": "gamedev",
+    "summary": "A high-performance 3D first-person shooter framework developed in Unity. Designed from the ground up focusing on responsive weapon handling, procedural camera recoil patterns, raycast ballistics with surface penetration metrics, dynamic reload states, and spatial physics interactions.",
+    "points": [
+      "Modular weapon architecture (ScriptableObjects)",
+      "Procedural recoil curves & spring physics",
+      "Layered raycast collision & bullet impact VFX"
+    ],
+    "tags": [
+      "Unity 3D",
+      "C#",
+      "HLSL Shaders",
+      "Physics Engine",
+      "Vector Math"
+    ],
+    "repo": "https://github.com/Nwtnn/Game-Development"
+  },
+  {
+    "slug": "health-reporting-system-backend",
+    "title": "Health Reporting System Backend",
+    "area": "backend",
+    "summary": "A robust, type-safe REST API server engineered for clinical healthcare reporting. Built with TypeScript and Node.js using layered architecture patterns, complete with JSON Web Token (JWT) authentication, strict schema validation, and role-based access control (RBAC).",
+    "points": [
+      "Role-Based Access Control (Admin, Doctor, Patient)",
+      "Secure password hashing & token invalidation",
+      "Input sanitization & automated error middleware"
+    ],
+    "tags": [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "REST API",
+      "JWT / Auth"
+    ],
+    "repo": "https://github.com/Nwtnn/health-system-backend"
+  }
+]

@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@theme { --color-bg:#0a0c0b; --color-line:#222824; --color-muted:#96a29a; --color-accent:#3f9e68; --font-sans:var(--font-geist-sans); --font-mono:var(--font-geist-mono); }
+html { scroll-behavior:smooth; color-scheme:dark; }
+body { background:var(--color-bg); color:#e8ede9; }
+a { transition:color .2s,border-color .2s,background-color .2s; }
+a:hover { color:var(--color-accent); }
+:focus-visible { outline:2px solid var(--color-accent); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+h1, main h3 { color: var(--color-accent); }
+.card { display:block; border:1px solid var(--color-line); border-radius:8px; background:#0f1311; }
+a.card:hover { border-color:var(--color-accent); }
+@media (pointer:fine) {
+  html, body { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cg%20stroke%3D%27%233f9e68%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M12%209%209%204M20%209l3-5M10%2015%204%2012M10%2020H3M11%2024l-5%205M22%2015l6-3M22%2020h7M21%2024l5%205%27/%3E%3C/g%3E%3Cg%20fill%3D%27%233f9e68%27%20stroke%3D%27%230a0c0b%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%274%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2720%27%20rx%3D%277%27%20ry%3D%279%27/%3E%3Cpath%20d%3D%27M16%2012v16%27/%3E%3C/g%3E%3C/svg%3E") 16 16, auto; }
+  a, a *, button, summary { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cg%20stroke%3D%27%23e5484d%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M12%209%209%204M20%209l3-5M10%2015%204%2012M10%2020H3M11%2024l-5%205M22%2015l6-3M22%2020h7M21%2024l5%205%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23e5484d%27%20stroke%3D%27%230a0c0b%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%274%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2720%27%20rx%3D%277%27%20ry%3D%279%27/%3E%3Cpath%20d%3D%27M16%2012v16%27/%3E%3C/g%3E%3C/svg%3E") 16 16, pointer; }
+}
